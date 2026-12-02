@@ -10,8 +10,8 @@ export function SiteFooter() {
           <p>Good stories. Real budgets. More reasons to go.</p>
         </div>
         <div className="footer-links">
-          <div><h3>Discover</h3><Link href="/explore">Travel stories</Link><Link href="/calculator">Budget calculator</Link><Link href="/destinations">Destinations</Link></div>
-          <div><h3>The journal</h3><Link href="/community">Travel stories</Link><Link href="/about">About BudgetTrails</Link></div>
+          <div><h3>Discover</h3><Link href="/explore">Stories</Link><Link href="/destinations">Destinations</Link><Link href="/calculator">Budget calculator</Link></div>
+          <div><h3>About</h3><Link href="/about">About BudgetTrails</Link><Link href="/image-credits">Image credits</Link></div>
           <div><h3>Say hello</h3><a href="mailto:hello@budgettrails.in"><Mail size={14} /> Contact us</a><a href="https://instagram.com" target="_blank" rel="noreferrer"><Instagram size={14} /> Instagram</a><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
         </div>
       </div>

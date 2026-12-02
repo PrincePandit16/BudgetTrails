@@ -17,7 +17,11 @@ A static travel journal and budget-planning site built with Next.js App Router, 
 
 ## Writing and publishing stories
 
-Edit the `stories` array in `src/lib/stories.ts` to add or update a story. Each story needs a unique URL-safe `slug`, title, excerpt, destination, cover image URL, publication date, and paragraph content. Keep `isSample: true` only for illustrative entries; remove it from your own stories so the sample disclaimer is not shown.
+Edit the `stories` array in `src/lib/stories.ts` to add or update a story. Each story needs a unique URL-safe `slug`, title, excerpt, destination, and content sections with headings and paragraphs. Add a publication date only when you want it displayed.
+
+GitHub Pages is static and has no browser photo-upload service. To publish your own photos, add the image files under `public/images/` and set that story's `image` to a path such as `/images/gokarna-beach.jpg`. The photos will be included in the next GitHub Pages build. Stories without an image show a placeholder until you add one.
+
+The current story photos are local copies from Wikimedia Commons. Their creators, source pages, and Creative Commons licenses are recorded in each story's `imageCredit` and listed on the **Image credits** page, keeping the photos free of overlays. Keep those credits with the files, and check the license before replacing or editing an image.
 
 Push your changes to the repository's `main` branch. The GitHub Actions workflow builds the static site and publishes it to GitHub Pages. Readers can view the published site but cannot submit or edit stories.
 
@@ -38,4 +42,4 @@ npm run build
 
 ## MVP boundaries
 
-The included story entries are illustrative examples and should be replaced with your own writing before launch. The site has no server or database; editing the repository is the only way to publish content.
+The site has no server or database; editing the repository is the only way to publish content.

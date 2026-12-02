@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowDownRight, ArrowRight, BadgeIndianRupee, Compass, Mountain, Palmtree, Sparkles, TentTree } from "lucide-react";
 import { StoryCard } from "@/components/story-card";
-import { stories } from "@/lib/stories";
+import { getStoryImageSrc, stories } from "@/lib/stories";
 
 const categories = [
   { title: "Under ₹1,000", note: "Little trips, big memories", icon: <BadgeIndianRupee size={18} />, href: "/explore" },
@@ -12,6 +12,8 @@ const categories = [
 ];
 
 export default function HomePage() {
+  const featuredStory = stories[0];
+
   return (
     <>
       <section className="hero">
@@ -30,9 +32,9 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hero-visual">
-          <div className="hero-photo">
-            <Image src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1500&q=88" alt="Snow-capped Himalayan mountains above the clouds" fill priority sizes="(max-width: 680px) 100vw, 50vw" className="hero-hero-image" />
-            <div className="hero-caption"><small>Himachal Pradesh, India</small><h2>Somewhere above the clouds</h2></div>
+          <div className={`hero-photo${featuredStory.image ? "" : " hero-photo-placeholder"}`}>
+            {featuredStory.image && <Image src={getStoryImageSrc(featuredStory.image)} alt={featuredStory.imageAlt || `${featuredStory.destination} travel photograph`} fill sizes="(max-width: 680px) 100vw, 42vw" priority className="hero-photo-image" />}
+            <div className="hero-caption"><small>One traveller&apos;s journal</small><h2>Stories from the road</h2></div>
           </div>
           <div className="floating-note"><div className="note-icon"><Compass size={17} /></div><div><strong>Go a little further</strong><span>Spend a little less doing it.</span></div></div>
         </div>
@@ -45,7 +47,6 @@ export default function HomePage() {
             <Link className="text-link" href="/explore">All travel stories <ArrowRight size={14} /></Link>
           </div>
           <div className="story-grid">{stories.slice(0, 3).map((story) => <StoryCard key={story.slug} story={story} />)}</div>
-          <p className="disclaimer">These are sample stories. Add your own stories in the project source before publishing.</p>
         </div>
       </section>
 

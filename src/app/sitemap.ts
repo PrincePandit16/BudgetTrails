@@ -9,8 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: origin, changeFrequency: "weekly", priority: 1 },
     { url: `${origin}/explore`, changeFrequency: "daily", priority: 0.9 },
     { url: `${origin}/destinations`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${origin}/community`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${origin}/calculator`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${origin}/image-credits`, changeFrequency: "yearly", priority: 0.3 },
     ...stories.map((story) => ({ url: `${origin}/stories/${story.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 }

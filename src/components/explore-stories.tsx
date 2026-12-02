@@ -12,7 +12,7 @@ export function ExploreStories({ stories }: { stories: Story[] }) {
   const matches = useMemo(() => stories.filter((story) => {
     const searchTarget = `${story.title} ${story.destination} ${story.state} ${story.excerpt}`.toLowerCase();
     return searchTarget.includes(query.toLowerCase())
-      && (!budget || story.cost <= Number(budget))
+      && (!budget || (story.cost !== undefined && story.cost <= Number(budget)))
       && (!category || story.category === category);
   }), [query, budget, category, stories]);
 
@@ -32,7 +32,7 @@ export function ExploreStories({ stories }: { stories: Story[] }) {
       <p className="result-count">{matches.length} {matches.length === 1 ? "story" : "stories"} to wander through</p>
       {matches.length ? <div className="story-grid">{matches.map((story) => <StoryCard key={story.slug} story={story} />)}</div>
         : <div className="empty-state"><Search size={21} /><h3>No stories found just yet.</h3><p>Try a different place or widen your budget.</p></div>}
-      <p className="disclaimer">Sample stories shown for preview. The journal&apos;s owner adds stories through the project source.</p>
+      <p className="disclaimer">Stories are personal travel notes. Costs and availability can change, so check current details before you travel.</p>
     </div>
   </>;
 }

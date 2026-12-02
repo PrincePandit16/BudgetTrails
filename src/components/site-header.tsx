@@ -5,10 +5,8 @@ import { useState } from "react";
 import { Compass, Menu, X } from "lucide-react";
 
 const links = [
-  ["Explore", "/explore"],
+  ["Stories", "/explore"],
   ["Destinations", "/destinations"],
-  ["Travel stories", "/explore"],
-  ["Journal", "/community"],
   ["About", "/about"],
 ];
 
@@ -33,7 +31,6 @@ export function SiteHeader() {
       </div>
       {open && <nav className="mobile-nav" aria-label="Mobile navigation">
         {links.map(([label, href]) => <Link key={label} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
-        <Link href="/calculator" onClick={() => setOpen(false)}>Budget calculator</Link>
       </nav>}
     </header>
   );
